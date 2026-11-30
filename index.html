@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sınav Saati - Mehmet Akif Ersoy Ortaokulu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0f172a; /* Göz yormayan koyu lacivert arka plan */
+            color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            user-select: none;
+        }
+        .okul-adi {
+            font-size: 3.2vw;
+            font-weight: 600;
+            color: #38bdf8;
+            margin-bottom: 2vh;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .saat {
+            font-size: 16vw; /* Akıllı tahtada en arka sıradan bile okunacak boyut */
+            font-weight: 700;
+            line-height: 1;
+            font-variant-numeric: tabular-nums; /* Saniye değişirken rakamların titremesini önler */
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+        .tarih {
+            font-size: 3.5vw;
+            margin-top: 2.5vh;
+            color: #cbd5e1;
+            font-weight: 400;
+        }
+        .imza {
+            position: fixed;
+            bottom: 20px;
+            right: 25px;
+            font-size: 1.4vw;
+            color: #64748b;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="okul-adi">Mehmet Akif Ersoy Ortaokulu</div>
+    <div class="saat" id="saat">00:00:00</div>
+    <div class="tarih" id="tarih">Yükleniyor...</div>
+    <div class="imza">Çağan</div>
+
+    <script>
+        function zamaniGuncelle() {
+            const simdi = new Date();
+
+            // Saat, dakika, saniye
+            const saat = String(simdi.getHours()).padStart(2, '0');
+            const dakika = String(simdi.getMinutes()).padStart(2, '0');
+            const saniye = String(simdi.getSeconds()).padStart(2, '0');
+            document.getElementById('saat').textContent = `${saat}:${dakika}:${saniye}`;
+
+            // Tarih ve gün adı (Türkçe)
+            const aylar = [
+                "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+                "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+            ];
+            const gunler = [
+                "Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
+            ];
+
+            const gun = simdi.getDate();
+            const ay = aylar[simdi.getMonth()];
+            const yil = simdi.getFullYear();
+            const gunAdi = gunler[simdi.getDay()];
+
+            document.getElementById('tarih').textContent = `${gun} ${ay} ${yil} - ${gunAdi}`;
+        }
+
+        // Sayfa açılır açılmaz çalıştır ve her saniye güncelle
+        zamaniGuncelle();
+        setInterval(zamaniGuncelle, 1000);
+    </script>
+
+</body>
+</html>
